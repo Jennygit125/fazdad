@@ -20,6 +20,7 @@ module.exports = {
     new CopyPlugin({
       patterns: [
         { from: "**/*.html", context: path.resolve(__dirname, "src"), noErrorOnMissing: true },
+        { from: "favicon.svg", context: path.resolve(__dirname, "src"), noErrorOnMissing: true },
         { from: "css/*.css", context: path.resolve(__dirname, "src"), noErrorOnMissing: true },
         { 
           from: "pics", 
@@ -40,7 +41,8 @@ module.exports = {
         { from: /^\/services$/, to: '/services.html' },
         { from: /^\/login$/, to: '/login.html' },
         { from: /^\/privacy$/, to: '/privacy.html' },
-        { from: /^\/dashboard$/, to: '/dashboard.html' }
+        { from: /^\/dashboard$/, to: '/dashboard.html' },
+        { from: /.*/, to: '/404.html' }
       ],
     },
     port: 8080,

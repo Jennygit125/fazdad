@@ -92,6 +92,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     updateNavUI();
     activeSubscriptions.push(auth.subscribe(updateNavUI));
 
+    const dashboardUserName = document.getElementById('user-name');
+    if (dashboardUserName) {
+        const dashboardUser = auth.getCurrentUser();
+        dashboardUserName.textContent = dashboardUser?.firstName
+            || dashboardUser?.displayName
+            || dashboardUser?.email
+            || 'Guest';
+    }
+
     // Profile Dropdown Toggle Logic
     const profileBtn = document.querySelector('.dropbtn');
     const dropdownContent = document.querySelector('.dropdown-content');
@@ -156,7 +165,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             try {
                 const result = await auth.login(data.email, data.password);
                 if (result.success) {
-                    window.location.href = '/index';
+                    window.location.href = result.role === 'admin'
+                        ? '/admin'
+                        : result.role === 'moderator'
+                            ? '/moderator'
+                            : '/dashboard';
                 }
             } catch (error) {
                 Logger.error('Login failed', error, { email: data.email });
@@ -239,6 +252,24 @@ document.addEventListener('DOMContentLoaded', async () => {
     const usersBody = document.getElementById('users-body');
     const reportsList = document.getElementById('reports-list');
     const reportForm = document.getElementById('reportForm');
+
+    const generateReportContentId = () => {
+        const now = new Date();
+        const date = now.toISOString().slice(0, 10).replace(/-/g, '');
+        const time = now.toISOString().slice(11, 23).replace(/[:.]/g, '');
+        const currentUser = auth.getCurrentUser();
+        const rawUserId = currentUser?.id || currentUser?._id || 'unknown';
+        const safeUserId = String(rawUserId)
+            .trim()
+            .replace(/[^a-zA-Z0-9_-]/g, '')
+            .slice(-24) || 'unknown';
+        return `RPT-${date}-${time}-${safeUserId}`;
+    };
+
+    const refreshReportContentId = () => {
+        const contentIdField = reportForm?.querySelector('input[name="contentId"]');
+        if (contentIdField) contentIdField.value = generateReportContentId();
+    };
 
     const loadProfile = async () => {
         const profileGrid = document.getElementById('profile-grid');
@@ -408,8 +439,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
         }
 
+        refreshReportContentId();
+
         reportForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+            refreshReportContentId();
             const formData = new FormData(reportForm);
             const submitBtn = reportForm.querySelector('button');
             
@@ -426,15 +460,11 @@ document.addEventListener('DOMContentLoaded', async () => {
                 return showToast('Please fill out all required report fields.', 'error');
             }
 
-            // Error Resilience: Validate ID format (expecting MongoDB ObjectId)
-            if (reportData.contentId.length < 12) {
-                return showToast('Invalid Content ID. Please check the source.', 'error');
-            }
-            
             try {
                 setLoading(submitBtn, true);
                 await ReportsService.createReport(reportData);
                 reportForm.reset();
+                refreshReportContentId();
                 await loadReports();
                 showToast('Report created successfully!', 'success');
             } catch (error) { // Error already logged in ReportsService

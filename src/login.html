@@ -5,10 +5,39 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>FAZDAD LOGISTICS</title>
+        <meta name="description" content="Sign in to your Fazdad Logistics account to access shipment tracking and account tools.">
+        <meta name="author" content="Fazdad Logistics">
+        <meta name="robots" content="noindex, nofollow">
+        <meta name="theme-color" content="#1513a3">
+        <link rel="canonical" href="https://fazdad.vercel.app/login">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="Fazdad Logistics">
+        <meta property="og:title" content="Login | Fazdad Logistics">
+        <meta property="og:description" content="Sign in to your Fazdad Logistics account.">
+        <meta property="og:url" content="https://fazdad.vercel.app/login">
+        <meta property="og:image" content="https://fazdad.vercel.app/pics/Truck1.webp">
+        <meta property="og:image:alt" content="Fazdad Logistics freight transport">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="Login | Fazdad Logistics">
+        <meta name="twitter:description" content="Sign in to your Fazdad Logistics account.">
+        <meta name="twitter:image" content="https://fazdad.vercel.app/pics/Truck1.webp">
+        <meta name="twitter:image:alt" content="Fazdad Logistics freight transport">
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
         <link rel="stylesheet" href="/css/style.css">
         <script>
-            if (sessionStorage.getItem('fazdad_session_v1')) {
-                window.location.href = '/index';
+            const existingSessionRaw = sessionStorage.getItem('fazdad_session_v1');
+            let existingSession = null;
+            try {
+                existingSession = existingSessionRaw ? JSON.parse(existingSessionRaw) : null;
+            } catch {
+                existingSession = null;
+            }
+            if (existingSession?.token && existingSession?.role) {
+                window.location.href = existingSession.role === 'admin'
+                    ? '/admin'
+                    : existingSession.role === 'moderator'
+                        ? '/moderator'
+                        : '/dashboard';
             }
         </script>
     </head>
