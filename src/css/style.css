@@ -525,6 +525,61 @@ body {
     box-shadow: 0 0 0 0.1875rem rgba(0, 174, 239, 0.3); /* Softer glow */
 }
 
+.password-field {
+    position: relative;
+    width: 100%;
+    margin: 0.8rem 0;
+}
+
+.password-field .Password {
+    margin: 0;
+    padding-right: 3.25rem;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: rgba(255, 255, 255, 0.82);
+    background: transparent;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.password-toggle:hover,
+.password-toggle:focus-visible {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    outline: none;
+}
+
+.password-toggle svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.password-toggle svg circle {
+    fill: currentColor;
+    stroke: none;
+}
+
+.password-toggle.is-visible .eye-slash {
+    display: none;
+}
+
 .checkbox {
     display: flex;
     align-items: center;

@@ -53,6 +53,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     const loginForm = document.getElementById('loginForm');
     const registerForm = document.getElementById('registerForm');
 
+    document.querySelectorAll('[data-password-target]').forEach((toggle) => {
+        toggle.addEventListener('click', () => {
+            const passwordField = document.getElementById(toggle.dataset.passwordTarget);
+            if (!passwordField) return;
+
+            const isVisible = passwordField.type === 'text';
+            passwordField.type = isVisible ? 'password' : 'text';
+            toggle.classList.toggle('is-visible', !isVisible);
+            toggle.setAttribute('aria-pressed', String(!isVisible));
+            toggle.setAttribute('aria-label', isVisible ? 'Show password' : 'Hide password');
+        });
+    });
+
     // Toggle Forms
     const loginBtn = document.getElementById('loginFormButton');
     const registerBtn = document.getElementById('registerFormButton');

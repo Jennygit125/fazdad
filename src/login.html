@@ -79,7 +79,12 @@
                     <div id="authMessage" class="auth-message" aria-live="polite" style="margin: 10px 0; padding: 10px; border-radius: 4px; display: none;"></div>
                     <form id="loginForm">
                         <input type="email" class="Username" name="email" placeholder="Email Address" autocomplete="username" required>
-                        <input type="password" class="Password" name="password" placeholder="Password" autocomplete="current-password" required>
+                        <div class="password-field">
+                            <input type="password" class="Password" id="loginPassword" name="password" placeholder="Password" autocomplete="current-password" required>
+                            <button type="button" class="password-toggle" data-password-target="loginPassword" aria-label="Show password" aria-pressed="false">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="eye-slash" d="M3 3l18 18"/></svg>
+                            </button>
+                        </div>
                        <div class="checkbox">
                         <input type="checkbox" id="rememberMe" name="rememberMe">
                         <label for="rememberMe" class="overlay-text">Remember Me</label>
@@ -92,8 +97,18 @@
                         <input type="text" class="Username" name="firstName" placeholder="First Name" required>
                         <input type="text" class="Username" name="lastName" placeholder="Last Name" required>
                         <input type="email" class="Username" name="email" placeholder="Email Address" autocomplete="username" required>
-                        <input type="password" class="Password" name="SetPassword" placeholder="Set Password" autocomplete="new-password" required>
-                        <input type="password" class="Password" name="confirmPassword" placeholder="Confirm Password" autocomplete="new-password" required>
+                        <div class="password-field">
+                            <input type="password" class="Password" id="signupPassword" name="SetPassword" placeholder="Set Password" autocomplete="new-password" required>
+                            <button type="button" class="password-toggle" data-password-target="signupPassword" aria-label="Show password" aria-pressed="false">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="eye-slash" d="M3 3l18 18"/></svg>
+                            </button>
+                        </div>
+                        <div class="password-field">
+                            <input type="password" class="Password" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" autocomplete="new-password" required>
+                            <button type="button" class="password-toggle" data-password-target="confirmPassword" aria-label="Show password" aria-pressed="false">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.5"/><path class="eye-slash" d="M3 3l18 18"/></svg>
+                            </button>
+                        </div>
                         <button id="register" type="submit">Register</button>
                     </form>
                 </div>
