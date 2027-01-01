@@ -38,13 +38,19 @@
     </script>
     <link rel="stylesheet" href="/css/style.css">
     <script>
-        const hidePublicPageLoader = () => {
-            window.setTimeout(() => document.querySelector('.page-loader')?.classList.add('is-hidden'), 50);
-        };
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', hidePublicPageLoader, { once: true });
-        } else {
+        const hidePublicPageLoader = () => window.setTimeout(
+            () => document.querySelector('.page-loader')?.classList.add('is-hidden'),
+            50
+        );
+        const loaderTimeout = window.setTimeout(hidePublicPageLoader, 8000);
+        const finishPublicPageLoading = () => {
+            window.clearTimeout(loaderTimeout);
             hidePublicPageLoader();
+        };
+        if (document.readyState === 'complete') {
+            finishPublicPageLoading();
+        } else {
+            window.addEventListener('load', finishPublicPageLoading, { once: true });
         }
     </script>
 </head>
@@ -56,7 +62,7 @@
                 <path d="M60 30 37 25 22 8 16 8 25 24 7 20 3 24 26 30 3 36 7 40 25 36 16 52 22 52 37 35 60 30Z"/>
             </svg>
         </div>
-        <span class="loader-label">Loading</span>
+        <span class="loader-label">Loading<span class="loading-dots" aria-hidden="true"><i></i><i></i><i></i></span></span>
     </div>
 
     <header class="site-header">
