@@ -267,8 +267,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
 
     const refreshReportContentId = () => {
+        const generatedContentId = generateReportContentId();
+        const contentIdDisplay = reportForm?.querySelector('input[name="contentIdDisplay"]');
         const contentIdField = reportForm?.querySelector('input[name="contentId"]');
-        if (contentIdField) contentIdField.value = generateReportContentId();
+        if (contentIdDisplay) contentIdDisplay.value = generatedContentId;
+        if (contentIdField) contentIdField.value = generatedContentId;
     };
 
     const loadProfile = async () => {
