@@ -3,15 +3,57 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Home | Fazdad Logistics</title>
+    <title>Fazdad Logistics | Reliable Global Shipping & Warehousing</title>
+    <meta name="description" content="Fazdad Logistics provides reliable global shipping, secure warehousing, smart tracking, and end-to-end logistics resources for growing businesses.">
+    <meta name="keywords" content="Fazdad Logistics, logistics, freight forwarding, global shipping, warehousing, supply chain, cargo tracking">
+    <meta name="author" content="Fazdad Logistics">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#1513a3">
+    <link rel="canonical" href="https://fazdad.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Fazdad Logistics">
+    <meta property="og:title" content="Fazdad Logistics | Move Your Business Forward">
+    <meta property="og:description" content="End-to-end global and local logistics resources built for speed, transparency, and reliability.">
+    <meta property="og:url" content="https://fazdad.vercel.app/">
+    <meta property="og:image" content="https://fazdad.vercel.app/pics/Truck1.webp">
+    <meta property="og:image:alt" content="Fazdad Logistics freight transport">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fazdad Logistics | Move Your Business Forward">
+    <meta name="twitter:description" content="Reliable global shipping, secure warehousing, and smart cargo tracking.">
+    <meta name="twitter:image" content="https://fazdad.vercel.app/pics/Truck1.webp">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Fazdad Logistics",
+      "url": "https://fazdad.vercel.app/",
+      "logo": "https://fazdad.vercel.app/pics/Truck1.webp",
+      "email": "info@fazdad.com",
+      "description": "End-to-end global and local logistics resources built for speed, transparency, and reliability."
+    }
+    </script>
     <link rel="stylesheet" href="/css/style.css">
     <script>
-        if (!sessionStorage.getItem('fazdad_session_v1')) {
-            window.location.href = '/login';
+        const hidePublicPageLoader = () => {
+            window.setTimeout(() => document.querySelector('.page-loader')?.classList.add('is-hidden'), 50);
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', hidePublicPageLoader, { once: true });
+        } else {
+            hidePublicPageLoader();
         }
     </script>
 </head>
 <body>
+    <div class="page-loader" aria-hidden="true">
+        <div class="loader-flight">
+            <span class="flight-trail"></span>
+            <svg class="loader-plane" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M60 30 37 25 22 8 16 8 25 24 7 20 3 24 26 30 3 36 7 40 25 36 16 52 22 52 37 35 60 30Z"/>
+            </svg>
+        </div>
+        <span class="loader-label">Loading</span>
+    </div>
 
     <header class="site-header">
         <div class="logo-container">
@@ -20,12 +62,12 @@
             </a>
         </div>
         <nav class="navigation">
-            <a href="index.html" class="active">Home</a>
-            <a href="about.html">About</a>
-            <a href="services.html">Services</a>
+            <a href="/" class="active">Home</a>
+            <a href="/about">About</a>
+            <a href="/services">Services</a>
             <a href="admin.html" id="admin-nav-link" style="display: none;">Admin</a>
             <a href="moderator.html" id="moderator-nav-link" style="display: none;">Moderator</a>
-            <a href="login.html" id="login-nav-link">Login</a>
+            <a href="/login" id="login-nav-link">Login</a>
             <div class="profile-dropdown" id="user-nav-item" style="display: none;">
                 <button class="dropbtn" id="nav-user-name">Account</button>
                 <div class="dropdown-content">
@@ -33,7 +75,7 @@
                     <a href="#" id="logout-link">Logout</a>
                 </div>
             </div>
-            <a href="privacy.html">Privacy Policy</a>
+            <a href="/privacy">Privacy Policy</a>
         </nav>
     </header>
 
@@ -51,7 +93,7 @@
             </div>
         </section>
 
-        <section class="intro-card">
+        <section class="intro-card depth-card" data-tilt>
             <h1>Move Your Business Forward</h1>
             <p>End-to-end global and local logistics resources built for speed, transparency, and reliability.</p>
             <button class="call-btn">
@@ -60,17 +102,17 @@
         </section>
 
         <div class="cards-grid">
-            <div class="info-card">
+            <div class="info-card depth-card" data-tilt>
                 <h3>Global Shipping</h3>
                 <p>Air, sea, and land transport options customized to your timeline and budget.</p>
             </div>
 
-            <div class="info-card">
+            <div class="info-card depth-card" data-tilt>
                 <h3>Secure Warehousing</h3>
                 <p>Temperature-controlled, fully monitored facilities to protect your assets before transit.</p>
             </div>
 
-            <div class="info-card">
+            <div class="info-card depth-card" data-tilt>
                 <h3>Smart Tracking</h3>
                 <p>Always know exactly where your cargo is with our state-of-the-art monitoring systems.</p>
             </div>

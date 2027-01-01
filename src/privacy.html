@@ -3,15 +3,56 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Privacy Policy | Fazdad Logistics</title>
+    <title>Privacy Policy | Fazdad Logistics Data Practices</title>
+    <meta name="description" content="Read how Fazdad Logistics handles browser session data, authentication details, and integrated backend services.">
+    <meta name="keywords" content="Fazdad Logistics privacy, privacy policy, session data, authentication data, data practices">
+    <meta name="author" content="Fazdad Logistics">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#1513a3">
+    <link rel="canonical" href="https://fazdad.vercel.app/privacy">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Fazdad Logistics">
+    <meta property="og:title" content="Privacy Policy | Fazdad Logistics">
+    <meta property="og:description" content="How Fazdad Logistics handles browser session and authentication data.">
+    <meta property="og:url" content="https://fazdad.vercel.app/privacy">
+    <meta property="og:image" content="https://fazdad.vercel.app/pics/Truck1.webp">
+    <meta property="og:image:alt" content="Fazdad Logistics freight transport">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Privacy Policy | Fazdad Logistics">
+    <meta name="twitter:description" content="Review Fazdad Logistics data and session practices.">
+    <meta name="twitter:image" content="https://fazdad.vercel.app/pics/Truck1.webp">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Fazdad Logistics Privacy Policy",
+      "url": "https://fazdad.vercel.app/privacy",
+      "description": "How Fazdad Logistics handles browser session and authentication data.",
+      "isPartOf": { "@type": "WebSite", "name": "Fazdad Logistics", "url": "https://fazdad.vercel.app/" }
+    }
+    </script>
     <link rel="stylesheet" href="/css/style.css">
     <script>
-        if (!sessionStorage.getItem('fazdad_session_v1')) {
-            window.location.href = 'login.html';
+        const hidePublicPageLoader = () => {
+            window.setTimeout(() => document.querySelector('.page-loader')?.classList.add('is-hidden'), 50);
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', hidePublicPageLoader, { once: true });
+        } else {
+            hidePublicPageLoader();
         }
     </script>
 </head>
 <body>
+    <div class="page-loader" aria-hidden="true">
+        <div class="loader-flight">
+            <span class="flight-trail"></span>
+            <svg class="loader-plane" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M60 30 37 25 22 8 16 8 25 24 7 20 3 24 26 30 3 36 7 40 25 36 16 52 22 52 37 35 60 30Z"/>
+            </svg>
+        </div>
+        <span class="loader-label">Loading</span>
+    </div>
     <header class="site-header">
         <div class="logo-container">
             <a href="/" aria-label="Fazdad Logistics Home" id="logo-placeholder"><svg class="header-logo" width="250" height="60" viewBox="0 0 250 60" xmlns="http://www.w3.org/2000/svg"><path d="M15 45V20c0-5 3-8 7-8h6m-13 16h13" stroke="#1513a3" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M42 45V20c0-5-3-8-7-8-5 0-8 3-8 8v25m0-8h15" stroke="#1513a3" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M38 30l8-8-8-8" stroke="#00AEEF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><text x="60" y="32" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#1513a3">Fazdad</text><text x="60" y="48" font-family="Arial,sans-serif" font-size="12" fill="#00AEEF" letter-spacing="1">LOGISTICS</text></svg></a>
@@ -35,13 +76,35 @@
     </header>
 
     <main id="article-container">
-        <section class="intro-card">
+        <section class="intro-card depth-card" data-tilt>
             <h1>Privacy Policy</h1>
             <p>
-                Fazdad Logistics stores session data in your browser for an optimized experience.
-                Registration and authentication details are processed securely by our integrated backend services.
+                This page explains how Fazdad Logistics handles information when you browse the public website,
+                create an account, or use integrated authentication services.
             </p>
         </section>
+
+        <div class="cards-grid">
+            <article class="info-card depth-card" data-tilt>
+                <h3>Browser Session Data</h3>
+                <p>Fazdad Logistics stores session information in your browser so authenticated users can remain signed in and receive a consistent experience across pages.</p>
+            </article>
+
+            <article class="info-card depth-card" data-tilt>
+                <h3>Account Information</h3>
+                <p>Registration and authentication details are processed by the integrated backend service. Only information needed to provide account access and requested logistics features should be submitted.</p>
+            </article>
+
+            <article class="info-card depth-card" data-tilt>
+                <h3>How Information Is Used</h3>
+                <p>Information is used to authenticate users, maintain session state, provide account features, and support secure access to management tools.</p>
+            </article>
+
+            <article class="info-card depth-card" data-tilt>
+                <h3>Data Control</h3>
+                <p>You can sign out to end your active browser session. Clearing this site's browser storage removes locally stored session information.</p>
+            </article>
+        </div>
     </main>
 
     <footer class="site-footer">

@@ -3,28 +3,74 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Services | Fazdad Logistics</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Logistics Services | Freight, Warehousing & Delivery</title>
+    <meta name="description" content="Explore Fazdad Logistics services including freight forwarding, secure warehousing, last-mile delivery, and supply chain consulting.">
+    <meta name="keywords" content="freight forwarding, warehousing, distribution, last-mile delivery, supply chain consulting, logistics services">
+    <meta name="author" content="Fazdad Logistics">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#1513a3">
+    <link rel="canonical" href="https://fazdad.vercel.app/services">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Fazdad Logistics">
+    <meta property="og:title" content="Logistics Services | Fazdad Logistics">
+    <meta property="og:description" content="Freight forwarding, warehousing, last-mile delivery, and supply chain consulting.">
+    <meta property="og:url" content="https://fazdad.vercel.app/services">
+    <meta property="og:image" content="https://fazdad.vercel.app/pics/Truck1.webp">
+    <meta property="og:image:alt" content="Fazdad Logistics freight transport">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Logistics Services | Fazdad Logistics">
+    <meta name="twitter:description" content="Professional logistics solutions for freight, storage, delivery, and supply chain optimization.">
+    <meta name="twitter:image" content="https://fazdad.vercel.app/pics/Truck1.webp">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Fazdad Logistics Services",
+      "url": "https://fazdad.vercel.app/services",
+      "description": "Freight forwarding, warehousing, last-mile delivery, and supply chain consulting.",
+      "hasPart": [
+        { "@type": "Service", "name": "Freight Forwarding" },
+        { "@type": "Service", "name": "Warehousing & Distribution" },
+        { "@type": "Service", "name": "Last-Mile Delivery" },
+        { "@type": "Service", "name": "Supply Chain Consulting" }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="/css/style.css">
     <script>
-        if (!sessionStorage.getItem('fazdad_session_v1')) {
-            window.location.href = 'login.html';
+        const hidePublicPageLoader = () => {
+            window.setTimeout(() => document.querySelector('.page-loader')?.classList.add('is-hidden'), 50);
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', hidePublicPageLoader, { once: true });
+        } else {
+            hidePublicPageLoader();
         }
     </script>
 </head>
 <body class="service-body">
+    <div class="page-loader" aria-hidden="true">
+        <div class="loader-flight">
+            <span class="flight-trail"></span>
+            <svg class="loader-plane" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M60 30 37 25 22 8 16 8 25 24 7 20 3 24 26 30 3 36 7 40 25 36 16 52 22 52 37 35 60 30Z"/>
+            </svg>
+        </div>
+        <span class="loader-label">Loading</span>
+    </div>
 
     <header class="site-header">
         <div class="logo-container">
-            <a href="index.html" aria-label="Fazdad Logistics Home" id="logo-placeholder"><svg class="header-logo" width="250" height="60" viewBox="0 0 250 60" xmlns="http://www.w3.org/2000/svg"><path d="M15 45V20c0-5 3-8 7-8h6m-13 16h13" stroke="#1513a3" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M42 45V20c0-5-3-8-7-8-5 0-8 3-8 8v25m0-8h15" stroke="#1513a3" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M38 30l8-8-8-8" stroke="#00AEEF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><text x="60" y="32" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#1513a3">Fazdad</text><text x="60" y="48" font-family="Arial,sans-serif" font-size="12" fill="#00AEEF" letter-spacing="1">LOGISTICS</text></svg>
+            <a href="/" aria-label="Fazdad Logistics Home" id="logo-placeholder"><svg class="header-logo" width="250" height="60" viewBox="0 0 250 60" xmlns="http://www.w3.org/2000/svg"><path d="M15 45V20c0-5 3-8 7-8h6m-13 16h13" stroke="#1513a3" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M42 45V20c0-5-3-8-7-8-5 0-8 3-8 8v25m0-8h15" stroke="#1513a3" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M38 30l8-8-8-8" stroke="#00AEEF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><text x="60" y="32" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#1513a3">Fazdad</text><text x="60" y="48" font-family="Arial,sans-serif" font-size="12" fill="#00AEEF" letter-spacing="1">LOGISTICS</text></svg>
             </a>
         </div>
         <nav class="navigation">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="services.html" class="active">Services</a>
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/services" class="active">Services</a>
             <a href="admin.html" id="admin-nav-link" style="display: none;">Admin</a>
             <a href="moderator.html" id="moderator-nav-link" style="display: none;">Moderator</a>
-            <a href="login.html" id="login-nav-link">Login</a>
+            <a href="/login" id="login-nav-link">Login</a>
             <div class="profile-dropdown" id="user-nav-item" style="display: none;">
                 <button class="dropbtn" id="nav-user-name">Account</button>
                 <div class="dropdown-content">
@@ -32,36 +78,36 @@
                     <a href="#" id="logout-link">Logout</a>
                 </div>
             </div>
-            <a href="privacy.html">Privacy Policy</a>
+            <a href="/privacy">Privacy Policy</a>
         </nav>
     </header>
 
     <main id="article-container" class="modern-services">
-        <section class="intro-card">
+        <section class="intro-card depth-card" data-tilt>
             <h1>Our Professional Services</h1>
             <p>Tailored logistics solutions designed to meet the demands of a global economy.</p>
         </section>
 
         <div class="cards-grid">
-            <div class="info-card">
+            <div class="info-card depth-card" data-tilt>
                 <div class="service-icon">🚚</div>
                 <h3>Freight Forwarding</h3>
                 <p>Comprehensive air, sea, and road freight solutions ensuring your cargo reaches its destination on time, every time.</p>
             </div>
 
-            <div class="info-card">
+            <div class="info-card depth-card" data-tilt>
                 <div class="service-icon">🏭</div>
                 <h3>Warehousing & Distribution</h3>
                 <p>Secure, climate-controlled storage facilities with advanced inventory management systems for seamless distribution.</p>
             </div>
 
-            <div class="info-card">
+            <div class="info-card depth-card" data-tilt>
                 <div class="service-icon">📦</div>
                 <h3>Last-Mile Delivery</h3>
                 <p>Speedy and reliable final-leg delivery services to ensure customer satisfaction at the doorstep.</p>
             </div>
 
-            <div class="info-card">
+            <div class="info-card depth-card" data-tilt>
                 <div class="service-icon">📊</div>
                 <h3>Supply Chain Consulting</h3>
                 <p>Expert analysis and optimization of your logistics workflow to reduce costs and increase efficiency.</p>
